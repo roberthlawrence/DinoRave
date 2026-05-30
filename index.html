@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Addie's 6th Birthday!</title>
+<style>
+  :root {
+    --pink: #ff2d95;
+    --cyan: #00e5ff;
+    --green: #39ff14;
+    --yellow: #fff700;
+    --purple: #b026ff;
+    --orange: #ff7a00;
+    --lava: #ff3d00;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%;
+    height: 100%;
+    background: #02000a;
+    overflow: hidden;
+    cursor: none;
+  }
+
+  body {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    color: white;
+  }
+
+  .stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 50% 30%, rgba(176, 38, 255, 0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 75% 50%, rgba(255, 61, 0, 0.25) 0%, transparent 45%),
+      radial-gradient(ellipse at 20% 80%, rgba(255, 45, 149, 0.18) 0%, transparent 50%),
+      radial-gradient(ellipse at 80% 70%, rgba(0, 229, 255, 0.18) 0%, transparent 50%),
+      #02000a;
+  }
+
+  .stars, .stars::before, .stars::after {
+    position: absolute;
+    inset: 0;
+    background-image:
+      radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 60px 70px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 110px 40px, #fff, transparent),
+      radial-gradient(1px 1px at 150px 90px, #fff, transparent),
+      radial-gradient(2px 2px at 200px 50px, #fff, transparent),
+      radial-gradient(1px 1px at 240px 120px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 290px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 320px 100px, #fff, transparent);
+    background-size: 350px 200px;
+    background-repeat: repeat;
+    animation: twinkle 4s ease-in-out infinite alternate;
+  }
+  .stars::before { background-size: 250px 150px; opacity: 0.6; animation-delay: -1s; }
+  .stars::after { background-size: 450px 250px; opacity: 0.4; animation-delay: -2s; }
+  @keyframes twinkle { 0% { opacity: 0.4; } 100% { opacity: 1; } }
+
+  .sun {
+    position: absolute;
+    left: 50%;
+    bottom: 35%;
+    transform: translateX(-50%);
+    width: 36vh;
+    height: 36vh;
+    border-radius: 50%;
+    background: linear-gradient(180deg, var(--yellow) 0%, var(--orange) 35%, var(--pink) 70%, var(--purple) 100%);
+    box-shadow:
+      0 0 80px 30px rgba(255, 122, 0, 0.45),
+      0 0 160px 60px rgba(255, 45, 149, 0.3),
+      0 0 240px 100px rgba(176, 38, 255, 0.2);
+    animation: sunPulse 4s ease-in-out infinite alternate;
+  }
+  .sun::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0,
+        transparent 18%,
+        rgba(2, 0, 10, 0.85) 18%,
+        rgba(2, 0, 10, 0.85) 22%,
+        transparent 22%,
+        transparent 36%,
+        rgba(2, 0, 10, 0.7) 36%,
+        rgba(2, 0, 10, 0.7) 39%,
+        transparent 39%,
+        transparent 52%,
+        rgba(2, 0, 10, 0.5) 52%,
+        rgba(2, 0, 10, 0.5) 54%,
+        transparent 54%,
+        transparent 100%
+      );
+    mask: radial-gradient(circle, black 99%, transparent 100%);
+    -webkit-mask: radial-gradient(circle, black 99%, transparent 100%);
+  }
+  @keyframes sunPulse {
+    0% { filter: brightness(1) saturate(1); }
+    100% { filter: brightness(1.2) saturate(1.3); }
+  }
+
+  .volcano {
+    position: absolute;
+    bottom: 50vh;
+    right: 8%;
+    width: 38vh;
+    height: 32vh;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .volcano svg { width: 100%; height: 100%; overflow: visible; }
+  .lava-glow {
+    animation: lavaGlow 1.5s ease-in-out infinite alternate;
+    transform-origin: center;
+  }
+  @keyframes lavaGlow {
+    0%   { filter: drop-shadow(0 0 8px var(--lava)) drop-shadow(0 0 18px var(--orange)); }
+    100% { filter: drop-shadow(0 0 18px var(--lava)) drop-shadow(0 0 38px var(--yellow)); }
+  }
+
+  .lava-blob {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  .grid {
+    position: absolute;
+    bottom: 0;
+    left: -50%;
+    width: 200%;
+    height: 50vh;
+    transform-origin: 50% 0%;
+    transform: perspective(400px) rotateX(60deg);
+    background-image:
+      linear-gradient(var(--cyan) 2px, transparent 2px),
+      linear-gradient(90deg, var(--cyan) 2px, transparent 2px);
+    background-size: 60px 60px;
+    animation: gridScroll 1.6s linear infinite;
+    box-shadow: 0 0 30px var(--cyan);
+    opacity: 0.85;
+  }
+  .grid::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 0%, #02000a 80%);
+  }
+  @keyframes gridScroll { 0% { background-position: 0 0; } 100% { background-position: 0 60px; } }
+
+  .mountains {
+    position: absolute;
+    bottom: 50vh;
+    left: 0;
+    width: 100%;
+    height: 18vh;
+    clip-path: polygon(
+      0% 100%, 0% 60%, 5% 30%, 10% 55%, 14% 25%, 20% 50%,
+      26% 15%, 32% 45%, 38% 20%, 45% 50%, 50% 10%,
+      56% 45%, 62% 35%, 68% 55%, 74% 50%, 80% 60%,
+      86% 55%, 92% 65%, 96% 60%, 100% 70%, 100% 100%
+    );
+    background-color: #100020;
+    border-bottom: 2px solid var(--pink);
+    box-shadow: 0 1px 20px var(--pink);
+  }
+
+  .laser-rig { position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none; z-index: 3; }
+  .laser {
+    position: absolute;
+    top: -10%;
+    left: 50%;
+    width: 2px;
+    height: 130%;
+    transform-origin: top center;
+    filter: blur(0.5px);
+  }
+  .laser::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    box-shadow: 0 0 8px 2px currentColor, 0 0 24px 6px currentColor, 0 0 60px 14px currentColor;
+    opacity: 0.85;
+  }
+  .laser.l1 { color: var(--pink);   animation: sweep1 6s ease-in-out infinite; }
+  .laser.l2 { color: var(--cyan);   animation: sweep2 7s ease-in-out infinite; }
+  .laser.l3 { color: var(--green);  animation: sweep3 5.5s ease-in-out infinite; }
+  .laser.l4 { color: var(--yellow); animation: sweep4 8s ease-in-out infinite; }
+  .laser.l5 { color: var(--purple); animation: sweep5 6.5s ease-in-out infinite; }
+  .laser.l6 { color: var(--orange); animation: sweep6 7.5s ease-in-out infinite; }
+
+  @keyframes sweep1 { 0%,100% { transform: rotate(-55deg); } 50% { transform: rotate(55deg); } }
+  @keyframes sweep2 { 0%,100% { transform: rotate(60deg); }  50% { transform: rotate(-60deg); } }
+  @keyframes sweep3 { 0%,100% { transform: rotate(-30deg); } 50% { transform: rotate(40deg); } }
+  @keyframes sweep4 { 0%,100% { transform: rotate(45deg); }  50% { transform: rotate(-45deg); } }
+  @keyframes sweep5 { 0%,100% { transform: rotate(-70deg); } 50% { transform: rotate(20deg); } }
+  @keyframes sweep6 { 0%,100% { transform: rotate(70deg); }  50% { transform: rotate(-20deg); } }
+
+  .scan { position: absolute; left: -10%; width: 120%; height: 3px; pointer-events: none; mix-blend-mode: screen; }
+  .scan::before {
+    content: ''; position: absolute; inset: 0;
+    background: currentColor;
+    box-shadow: 0 0 20px 4px currentColor, 0 0 60px 10px currentColor;
+  }
+  .scan.s1 { top: 25%; color: var(--green);  animation: scan1 4s linear infinite; }
+  .scan.s2 { top: 45%; color: var(--pink);   animation: scan2 5s linear infinite; }
+  .scan.s3 { top: 65%; color: var(--cyan);   animation: scan3 3.5s linear infinite; }
+  @keyframes scan1 { 0%,100% { transform: translateY(-30vh) skewY(-3deg); } 50% { transform: translateY(30vh) skewY(3deg); } }
+  @keyframes scan2 { 0%,100% { transform: translateY(20vh) skewY(2deg); }  50% { transform: translateY(-20vh) skewY(-2deg); } }
+  @keyframes scan3 { 0%,100% { transform: translateY(-15vh) skewY(-2deg); } 50% { transform: translateY(15vh) skewY(2deg); } }
+
+  /* --- DINOSAUR PARADE --- */
+  .dino-track {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    pointer-events: none;
+    z-index: 4;
+  }
+
+  .dino-wrap {
+    position: absolute;
+    left: 0;
+    height: 50vh;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+  }
+
+  .dino {
+    position: relative;
+    height: 100%;
+    width: auto;
+    filter:
+      drop-shadow(0 0 6px currentColor)
+      drop-shadow(0 0 14px currentColor)
+      drop-shadow(0 0 28px currentColor);
+    animation-iteration-count: infinite;
+    transform-origin: 50% 100%;
+  }
+  .dino svg {
+    height: 100%;
+    width: auto;
+    display: block;
+    overflow: visible;
+  }
+
+  /* All ground dinos use the same drift duration so spacing stays consistent */
+  @keyframes drift {
+    0%   { transform: translateX(-30vw); }
+    100% { transform: translateX(130vw); }
+  }
+  @keyframes driftFly {
+    0%   { transform: translateX(-30vw) translateY(0); }
+    50%  { transform: translateX(50vw)  translateY(-40px); }
+    100% { transform: translateX(130vw) translateY(0); }
+  }
+
+  @keyframes danceA {
+    0%,100% { transform: translateY(0)     rotate(-3deg) scale(1, 1); }
+    25%     { transform: translateY(-22px) rotate(2deg)  scale(1.02, 0.96); }
+    50%     { transform: translateY(0)     rotate(-2deg) scale(0.97, 1.04); }
+    75%     { transform: translateY(-15px) rotate(3deg)  scale(1.02, 0.97); }
+  }
+  @keyframes danceB {
+    0%,100% { transform: translateY(0)     rotate(2deg)  scale(1, 1); }
+    20%     { transform: translateY(-10px) rotate(-3deg) scale(0.98, 1.03); }
+    40%     { transform: translateY(-25px) rotate(2deg)  scale(1.03, 0.95); }
+    60%     { transform: translateY(0)     rotate(-2deg) scale(0.98, 1.02); }
+    80%     { transform: translateY(-18px) rotate(3deg)  scale(1.02, 0.96); }
+  }
+  @keyframes danceC {
+    0%,100% { transform: translateY(0)     rotate(0deg)  scale(1, 1); }
+    33%     { transform: translateY(-30px) rotate(4deg)  scale(1.03, 0.95); }
+    66%     { transform: translateY(-12px) rotate(-4deg) scale(0.96, 1.04); }
+  }
+  @keyframes danceFly {
+    0%,100% { transform: translateY(0)     rotate(-4deg); }
+    25%     { transform: translateY(-25px) rotate(4deg); }
+    50%     { transform: translateY(-10px) rotate(-3deg); }
+    75%     { transform: translateY(-35px) rotate(5deg); }
+  }
+
+  /* All ground dinos: 60s duration, evenly spaced delays = 15s apart */
+  .w1 { bottom: 6vh;  animation: drift 60s linear infinite; animation-delay: 0s;   }
+  .w2 { bottom: 4vh;  animation: drift 60s linear infinite; animation-delay: -15s; }
+  .w3 { bottom: 7vh;  animation: drift 60s linear infinite; animation-delay: -30s; }
+  .w4 { bottom: 5vh;  animation: drift 60s linear infinite; animation-delay: -45s; }
+  /* Flyers: 50s duration, 25s apart */
+  .w5 { bottom: 55vh; animation: driftFly 50s linear infinite; animation-delay: -8s;  }
+  .w6 { bottom: 68vh; animation: driftFly 50s linear infinite; animation-delay: -33s; }
+
+  .d1 { color: var(--green);  height: 95%;  animation: danceA 0.9s ease-in-out infinite; }
+  .d2 { color: var(--pink);   height: 130%; animation: danceB 1.1s ease-in-out infinite; }
+  .d3 { color: var(--cyan);   height: 85%;  animation: danceC 0.85s ease-in-out infinite; }
+  .d4 { color: var(--yellow); height: 95%;  animation: danceA 1.0s ease-in-out infinite; }
+  .d5 { color: var(--purple); height: 50%;  animation: danceFly 0.75s ease-in-out infinite; }
+  .d6 { color: var(--orange); height: 45%;  animation: danceFly 0.8s ease-in-out infinite reverse; }
+
+  .head-bob   { animation: headBob 0.9s ease-in-out infinite; }
+  .head-bob-b { animation: headBob 1.0s ease-in-out infinite reverse; }
+  .tail-wag   { animation: tailWag 0.7s ease-in-out infinite; }
+  .neck-sway  { animation: neckSway 1.2s ease-in-out infinite; }
+
+  @keyframes headBob {
+    0%, 100% { transform: rotate(-4deg) translateY(0); }
+    50%      { transform: rotate(4deg)  translateY(-4px); }
+  }
+  @keyframes tailWag {
+    0%, 100% { transform: rotate(-8deg); }
+    50%      { transform: rotate(8deg); }
+  }
+  @keyframes neckSway {
+    0%, 100% { transform: rotate(-3deg); }
+    50%      { transform: rotate(5deg); }
+  }
+
+  /* Sunglasses styling */
+  .lens {
+    fill: #060614;
+    stroke: #ffffff;
+    stroke-width: 2;
+  }
+  .shine {
+    fill: none;
+    stroke: #ffffff;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+  }
+  .bridge {
+    stroke: #ffffff;
+    stroke-width: 2.5;
+  }
+
+  .spark {
+    position: absolute;
+    width: 4px; height: 4px;
+    border-radius: 50%;
+    pointer-events: none;
+    mix-blend-mode: screen;
+  }
+
+  .banner {
+    position: absolute;
+    top: 3vh;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    pointer-events: none;
+    z-index: 10;
+    user-select: none;
+    max-width: 60%;
+  }
+  .banner h1 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: clamp(1.8rem, 5.5vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    line-height: 0.95;
+    color: #fff;
+    text-transform: uppercase;
+    background: linear-gradient(180deg, #fff 0%, var(--yellow) 35%, var(--pink) 65%, var(--purple) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 20px rgba(255, 45, 149, 0.6), 0 0 60px rgba(176, 38, 255, 0.4);
+    filter: drop-shadow(0 0 12px rgba(255, 45, 149, 0.6));
+    animation: bannerPulse 2.5s ease-in-out infinite alternate;
+  }
+  .banner h1 .line1, .banner h1 .line2 { display: block; }
+  @keyframes bannerPulse {
+    0%   { filter: drop-shadow(0 0 12px rgba(255, 45, 149, 0.6)); transform: translateX(-50%) scale(1); }
+    100% { filter: drop-shadow(0 0 28px rgba(176, 38, 255, 0.9)); transform: translateX(-50%) scale(1.03); }
+  }
+
+  .fs-btn {
+    position: fixed;
+    bottom: 16px;
+    right: 16px;
+    z-index: 20;
+    padding: 10px 18px;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid var(--green);
+    color: var(--green);
+    font-family: 'Courier New', monospace;
+    font-size: 0.85rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 0 10px var(--green), inset 0 0 10px rgba(57, 255, 20, 0.2);
+    text-shadow: 0 0 6px var(--green);
+    transition: transform 0.15s, background 0.15s;
+  }
+  .fs-btn:hover { transform: scale(1.05); background: rgba(57, 255, 20, 0.15); }
+
+  .strobe {
+    position: absolute;
+    inset: 0;
+    background: white;
+    opacity: 0;
+    pointer-events: none;
+    mix-blend-mode: screen;
+    animation: strobe 9s ease-in-out infinite;
+  }
+  @keyframes strobe {
+    0%, 88%, 100% { opacity: 0; }
+    89% { opacity: 0.25; }
+    90% { opacity: 0; }
+    91% { opacity: 0.18; }
+    92% { opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+
+  <div class="stars"></div>
+  <div class="sun"></div>
+
+  <!-- VOLCANO -->
+  <div class="volcano">
+    <svg viewBox="0 0 400 340" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#1a0530" stroke="var(--pink)" stroke-width="2" d="
+        M 30,340 L 130,140 L 155,110 L 175,95 L 225,95 L 245,110 L 270,140 L 370,340 Z" />
+      <path fill="none" stroke="var(--lava)" stroke-width="3" d="
+        M 155,110 Q 175,100 200,98 Q 225,100 245,110" />
+      <ellipse cx="200" cy="108" rx="42" ry="8" fill="var(--lava)" class="lava-glow" />
+      <ellipse cx="200" cy="106" rx="35" ry="5" fill="var(--yellow)" />
+      <path fill="var(--lava)" class="lava-glow" d="
+        M 168,108 L 162,150 L 158,180 L 152,210 L 148,240 L 142,275 L 136,310
+        L 142,310 L 152,275 L 162,240 L 170,210 L 178,180 L 184,150 L 180,118 Z" />
+      <path fill="var(--orange)" d="
+        M 232,108 L 238,140 L 246,170 L 252,200 L 258,230
+        L 252,232 L 244,200 L 238,170 L 230,140 L 226,118 Z" />
+      <ellipse cx="195" cy="50"  rx="40" ry="22" fill="rgba(60, 40, 60, 0.55)" />
+      <ellipse cx="220" cy="30"  rx="32" ry="18" fill="rgba(80, 50, 70, 0.5)" />
+      <ellipse cx="170" cy="20"  rx="28" ry="15" fill="rgba(70, 45, 65, 0.45)" />
+      <ellipse cx="240" cy="60"  rx="26" ry="14" fill="rgba(90, 55, 75, 0.4)" />
+    </svg>
+  </div>
+
+  <div class="mountains"></div>
+  <div class="grid"></div>
+
+  <div class="laser-rig">
+    <div class="laser l1"></div>
+    <div class="laser l2"></div>
+    <div class="laser l3"></div>
+    <div class="laser l4"></div>
+    <div class="laser l5"></div>
+    <div class="laser l6"></div>
+    <div class="scan s1"></div>
+    <div class="scan s2"></div>
+    <div class="scan s3"></div>
+  </div>
+
+  <div class="dino-track">
+
+    <!-- ============ T-REX (green) ============ -->
+    <div class="dino-wrap w1">
+      <div class="dino d1">
+        <svg viewBox="0 0 380 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Long tapering tail -->
+          <g class="tail-wag" style="transform-origin: 145px 145px;">
+            <path fill="currentColor" d="
+              M 145,135
+              C 110,128 70,135 35,150
+              C 15,158 5,168 5,178
+              C 5,184 13,186 22,182
+              C 50,170 85,162 120,160
+              C 135,160 145,160 152,162 Z" />
+          </g>
+
+          <!-- Back leg (further) -->
+          <path fill="currentColor" d="
+            M 175,168
+            C 172,185 170,205 175,225
+            L 168,232 L 168,236 L 205,236 L 205,232 L 198,225
+            C 203,205 205,185 202,168 Z" />
+
+          <!-- Back leg (closer) -->
+          <path fill="currentColor" d="
+            M 222,172
+            C 219,190 217,210 222,228
+            L 215,234 L 215,236 L 252,236 L 252,234 L 245,228
+            C 250,210 252,190 249,172 Z" />
+
+          <!-- Toe claws -->
+          <path fill="#02000a" opacity="0.6" d="
+            M 172,234 L 175,238 L 178,234 Z
+            M 184,234 L 187,238 L 190,234 Z
+            M 196,234 L 199,238 L 202,234 Z
+            M 219,234 L 222,238 L 225,234 Z
+            M 231,234 L 234,238 L 237,234 Z
+            M 243,234 L 246,238 L 249,234 Z" />
+
+          <!-- Body - chunky pear shape -->
+          <path fill="currentColor" d="
+            M 145,135
+            C 138,108 152,82 182,72
+            C 215,62 252,68 275,82
+            C 295,95 302,118 295,142
+            C 290,160 275,172 255,175
+            L 175,175
+            C 158,170 148,158 145,135 Z" />
+
+          <!-- Tiny T-Rex arm with claws -->
+          <path fill="currentColor" d="
+            M 252,128
+            L 248,144
+            L 252,156
+            L 262,156
+            L 264,150
+            L 261,144
+            L 263,140
+            L 259,136 Z" />
+          <line x1="252" y1="156" x2="252" y2="162" stroke="currentColor" stroke-width="1.8" />
+          <line x1="257" y1="156" x2="257" y2="162" stroke="currentColor" stroke-width="1.8" />
+          <line x1="262" y1="156" x2="262" y2="162" stroke="currentColor" stroke-width="1.8" />
+
+          <!-- HEAD - big chunky T-Rex head with jaw -->
+          <g class="head-bob" style="transform-origin: 285px 80px;">
+            <path fill="currentColor" d="
+              M 275,82
+              C 270,55 286,38 312,30
+              C 338,24 362,28 374,38
+              L 374,46
+              L 366,50
+              L 366,56
+              L 358,60
+              L 348,58
+              L 342,66
+              L 358,72
+              L 354,82
+              L 332,82
+              L 305,78
+              L 285,80 Z" />
+            <!-- Lower jaw line -->
+            <path fill="none" stroke="#02000a" stroke-width="1.5" opacity="0.4" d="
+              M 290,72 Q 320,76 354,80" />
+            <!-- Sharp teeth -->
+            <path fill="#02000a" d="
+              M 324,72 L 327,80 L 330,72 L 333,80 L 336,72 L 339,80 L 342,72 Z" />
+            <!-- Brow ridge over sunglasses -->
+            <path fill="#02000a" opacity="0.35" d="M 318,38 Q 340,32 360,40 L 358,46 L 322,46 Z" />
+
+            <!-- SUNGLASSES (cool wayfarers) -->
+            <g>
+              <ellipse class="lens" cx="332" cy="50" rx="12" ry="8" />
+              <ellipse class="lens" cx="358" cy="50" rx="12" ry="8" />
+              <line class="bridge" x1="343" y1="48" x2="347" y2="48" />
+              <path class="shine" d="M 326,46 L 330,46 L 327,54" />
+              <path class="shine" d="M 352,46 L 356,46 L 353,54" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============ BRONTOSAURUS (pink) ============ -->
+    <div class="dino-wrap w2">
+      <div class="dino d2">
+        <svg viewBox="0 0 420 240" xmlns="http://www.w3.org/2000/svg">
+          <!-- Long curving tail -->
+          <g class="tail-wag" style="transform-origin: 110px 145px;">
+            <path fill="currentColor" d="
+              M 110,135
+              C 80,130 45,138 22,150
+              C 8,158 2,168 5,175
+              C 8,180 18,180 28,176
+              C 55,165 85,158 115,158 Z" />
+          </g>
+
+          <!-- Big round body -->
+          <ellipse cx="200" cy="148" rx="100" ry="55" fill="currentColor" />
+
+          <!-- Belly highlight -->
+          <ellipse cx="200" cy="170" rx="80" ry="22" fill="currentColor" opacity="0.7" />
+
+          <!-- Four chunky pillar legs -->
+          <path fill="currentColor" d="
+            M 130,190 L 125,228 L 122,234 L 122,238 L 158,238 L 158,234 L 154,228 L 158,192 Z
+            M 178,200 L 173,228 L 170,234 L 170,238 L 206,238 L 206,234 L 202,228 L 206,202 Z
+            M 232,200 L 227,228 L 224,234 L 224,238 L 260,238 L 260,234 L 256,228 L 260,202 Z
+            M 280,190 L 275,228 L 272,234 L 272,238 L 308,238 L 308,234 L 304,228 L 308,192 Z" />
+
+          <!-- Toe details -->
+          <path fill="#02000a" opacity="0.4" d="
+            M 128,236 L 131,240 L 134,236 Z M 140,236 L 143,240 L 146,236 Z M 152,236 L 155,240 L 158,236 Z
+            M 176,236 L 179,240 L 182,236 Z M 188,236 L 191,240 L 194,236 Z M 200,236 L 203,240 L 206,236 Z
+            M 230,236 L 233,240 L 236,236 Z M 242,236 L 245,240 L 248,236 Z M 254,236 L 257,240 L 260,236 Z
+            M 278,236 L 281,240 L 284,236 Z M 290,236 L 293,240 L 296,236 Z M 302,236 L 305,240 L 308,236 Z" />
+
+          <!-- Long graceful S-curve neck and small head -->
+          <g class="neck-sway" style="transform-origin: 290px 145px;">
+            <!-- Neck path - thick at base, tapering up -->
+            <path fill="currentColor" d="
+              M 290,118
+              C 300,95 318,75 340,58
+              C 358,42 372,30 386,22
+              C 396,16 406,18 410,26
+              C 412,34 408,42 400,44
+              L 392,42
+              L 388,38
+              L 380,38
+              L 372,44
+              L 370,54
+              L 376,60
+              L 386,62
+              L 390,68
+              L 384,72
+              L 372,70
+              L 360,78
+              L 346,90
+              L 332,104
+              L 318,118
+              L 304,132
+              L 295,142 Z" />
+
+            <!-- Round friendly head -->
+            <ellipse cx="394" cy="32" rx="14" ry="10" fill="currentColor" />
+
+            <!-- SUNGLASSES on tiny head -->
+            <g>
+              <ellipse class="lens" cx="390" cy="28" rx="5" ry="3.5" />
+              <ellipse class="lens" cx="400" cy="28" rx="5" ry="3.5" />
+              <line class="bridge" x1="395" y1="27" x2="396" y2="27" />
+              <path class="shine" d="M 387,26 L 389,26 L 388,30" />
+              <path class="shine" d="M 397,26 L 399,26 L 398,30" />
+            </g>
+
+            <!-- Smile/mouth -->
+            <path fill="none" stroke="#02000a" stroke-width="1.5" stroke-linecap="round" opacity="0.5" d="
+              M 396,38 Q 400,40 404,38" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============ TRICERATOPS (cyan) ============ -->
+    <div class="dino-wrap w3">
+      <div class="dino d3">
+        <svg viewBox="0 0 360 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Stocky tail -->
+          <g class="tail-wag" style="transform-origin: 75px 130px;">
+            <path fill="currentColor" d="
+              M 75,120
+              C 50,122 22,130 8,140
+              C 2,144 0,150 4,154
+              C 10,158 20,156 32,150
+              C 50,142 70,140 88,142 Z" />
+          </g>
+
+          <!-- Stocky body -->
+          <ellipse cx="150" cy="135" rx="85" ry="45" fill="currentColor" />
+
+          <!-- Four sturdy legs -->
+          <path fill="currentColor" d="
+            M 88,170 L 83,205 L 80,212 L 80,218 L 116,218 L 116,212 L 112,205 L 116,172 Z
+            M 138,180 L 134,205 L 131,212 L 131,218 L 167,218 L 167,212 L 163,205 L 167,182 Z
+            M 192,170 L 188,205 L 185,212 L 185,218 L 221,218 L 221,212 L 217,205 L 221,172 Z" />
+
+          <!-- Toe details -->
+          <path fill="#02000a" opacity="0.4" d="
+            M 86,216 L 89,220 L 92,216 Z M 98,216 L 101,220 L 104,216 Z M 110,216 L 113,220 L 116,216 Z
+            M 137,216 L 140,220 L 143,216 Z M 149,216 L 152,220 L 155,216 Z M 161,216 L 164,220 L 167,216 Z
+            M 191,216 L 194,220 L 197,216 Z M 203,216 L 206,220 L 209,216 Z M 215,216 L 218,220 L 221,216 Z" />
+
+          <!-- Big iconic frill (heart-shaped shield with knobs) -->
+          <g class="head-bob" style="transform-origin: 245px 122px;">
+            <!-- Frill base shape -->
+            <path fill="currentColor" d="
+              M 230,108
+              C 220,80 230,52 252,38
+              C 278,26 308,28 326,42
+              C 342,58 346,82 340,108
+              C 332,128 310,138 285,138
+              C 262,138 240,128 232,118 Z" />
+
+            <!-- Scallop knobs around frill edge -->
+            <circle cx="282" cy="32" r="7" fill="currentColor" />
+            <circle cx="306" cy="36" r="7" fill="currentColor" />
+            <circle cx="326" cy="50" r="7" fill="currentColor" />
+            <circle cx="340" cy="72" r="7" fill="currentColor" />
+            <circle cx="344" cy="96" r="7" fill="currentColor" />
+            <circle cx="338" cy="120" r="7" fill="currentColor" />
+
+            <!-- Frill detail line -->
+            <path fill="none" stroke="#02000a" stroke-width="1.5" opacity="0.3" d="
+              M 248,90 Q 280,55 320,72" />
+
+            <!-- Face/snout protruding forward -->
+            <path fill="currentColor" d="
+              M 270,135
+              L 305,128
+              L 330,128
+              L 348,135
+              L 358,142
+              L 358,154
+              L 348,160
+              L 332,160
+              L 312,156
+              L 285,150
+              L 268,148 Z" />
+
+            <!-- Pointed beak -->
+            <path fill="currentColor" d="M 358,142 L 366,148 L 358,156 Z" />
+
+            <!-- Three horns: small nose horn -->
+            <path fill="currentColor" d="M 332,128 L 335,108 L 342,108 L 344,130 Z" />
+
+            <!-- Two big curved brow horns -->
+            <path fill="currentColor" d="
+              M 290,118
+              C 285,95 280,72 274,55
+              L 282,52
+              C 290,72 298,95 304,118 Z" />
+            <path fill="currentColor" d="
+              M 318,120
+              C 314,98 312,76 308,60
+              L 316,57
+              C 322,76 326,98 332,118 Z" />
+
+            <!-- SUNGLASSES on triceratops face -->
+            <g>
+              <ellipse class="lens" cx="298" cy="140" rx="10" ry="7" />
+              <ellipse class="lens" cx="324" cy="140" rx="10" ry="7" />
+              <line class="bridge" x1="308" y1="138" x2="314" y2="138" />
+              <path class="shine" d="M 293,136 L 296,136 L 294,143" />
+              <path class="shine" d="M 319,136 L 322,136 L 320,143" />
+            </g>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============ STEGOSAURUS (yellow) ============ -->
+    <div class="dino-wrap w4">
+      <div class="dino d4">
+        <svg viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg">
+          <!-- Spiked tail -->
+          <g class="tail-wag" style="transform-origin: 110px 130px;">
+            <path fill="currentColor" d="
+              M 110,122
+              C 80,120 50,128 25,138
+              C 12,144 6,152 8,158
+              C 12,162 22,160 34,156
+              C 56,148 82,144 108,146 Z" />
+            <!-- 4 thagomizer spikes -->
+            <path fill="currentColor" d="
+              M 38,140 L 30,116 L 38,114 L 47,140 Z
+              M 25,148 L 8,128 L 17,124 L 33,148 Z
+              M 16,158 L -2,148 L 4,154 L 18,162 Z
+              M 22,164 L 4,176 L 12,180 L 28,168 Z" />
+          </g>
+
+          <!-- Arched back body -->
+          <path fill="currentColor" d="
+            M 115,142
+            C 122,108 145,90 180,82
+            C 215,76 252,80 280,92
+            C 300,102 312,118 308,142
+            L 115,142 Z" />
+
+          <!-- Belly underline -->
+          <ellipse cx="210" cy="150" rx="90" ry="14" fill="currentColor" opacity="0.7" />
+
+          <!-- Four legs -->
+          <path fill="currentColor" d="
+            M 130,148 L 125,188 L 122,200 L 122,210 L 158,210 L 158,200 L 154,188 L 158,150 Z
+            M 268,148 L 263,188 L 260,200 L 260,210 L 296,210 L 296,200 L 292,188 L 296,150 Z" />
+
+          <!-- Toe details -->
+          <path fill="#02000a" opacity="0.4" d="
+            M 128,208 L 131,212 L 134,208 Z M 140,208 L 143,212 L 146,208 Z M 152,208 L 155,212 L 158,208 Z
+            M 266,208 L 269,212 L 272,208 Z M 278,208 L 281,212 L 284,208 Z M 290,208 L 293,212 L 296,208 Z" />
+
+          <!-- Iconic kite-shaped plates along the back -->
+          <path fill="currentColor" stroke="#02000a" stroke-width="0.8" opacity="0.95" d="
+            M 130,108 C 122,90 112,75 105,72 C 100,75 100,88 110,114 Z" />
+          <path fill="currentColor" stroke="#02000a" stroke-width="0.8" opacity="0.95" d="
+            M 158,96 C 152,72 144,52 136,50 C 130,52 128,68 140,104 Z" />
+          <path fill="currentColor" stroke="#02000a" stroke-width="0.8" opacity="0.95" d="
+            M 188,86 C 184,58 180,38 172,36 C 166,38 162,56 172,94 Z" />
+          <path fill="currentColor" stroke="#02000a" stroke-width="0.8" opacity="0.95" d="
+            M 218,84 C 218,54 214,34 208,32 C 200,34 198,54 204,92 Z" />
+          <path fill="currentColor" stroke="#02000a" stroke-width="0.8" opacity="0.95" d="
+            M 248,88 C 252,60 252,40 246,38 C 238,40 234,58 234,96 Z" />
+          <path fill="currentColor" stroke="#02000a" stroke-width="0.8" opacity="0.95" d="
+            M 276,98 C 282,76 286,58 280,54 C 272,56 264,72 264,104 Z" />
+          <path fill="currentColor" stroke="#02000a" stroke-width="0.8" opacity="0.95" d="
+            M 300,116 C 308,98 314,82 308,78 C 300,80 290,94 286,118 Z" />
+
+          <!-- Small low head -->
+          <g class="head-bob" style="transform-origin: 305px 138px;">
+            <path fill="currentColor" d="
+              M 302,128
+              C 314,124 332,124 348,130
+              L 360,138
+              L 360,150
+              L 348,156
+              L 330,156
+              L 308,150
+              L 300,144 Z" />
+
+            <!-- SUNGLASSES on stego -->
+            <g>
+              <ellipse class="lens" cx="328" cy="138" rx="7" ry="5" />
+              <ellipse class="lens" cx="346" cy="138" rx="7" ry="5" />
+              <line class="bridge" x1="335" y1="137" x2="339" y2="137" />
+              <path class="shine" d="M 324,135 L 326,135 L 325,140" />
+              <path class="shine" d="M 342,135 L 344,135 L 343,140" />
+            </g>
+
+            <!-- Smile -->
+            <path fill="none" stroke="#02000a" stroke-width="1.5" opacity="0.5" stroke-linecap="round" d="
+              M 350,148 Q 354,150 358,148" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============ PTERODACTYL #1 (purple) ============ -->
+    <div class="dino-wrap w5">
+      <div class="dino d5">
+        <svg viewBox="0 0 320 160" xmlns="http://www.w3.org/2000/svg">
+          <g class="head-bob-b" style="transform-origin: 160px 80px;">
+            <!-- Wing membrane: classic M-shaped pterodactyl wings -->
+            <path fill="currentColor" d="
+              M 8,55
+              C 35,30 75,32 110,46
+              C 132,56 148,68 158,76
+              L 162,76
+              C 172,68 188,56 210,46
+              C 245,32 285,30 312,55
+              C 312,60 306,62 300,60
+              C 270,52 240,56 215,68
+              C 195,78 178,90 168,100
+              L 162,108
+              C 162,118 158,124 152,128
+              L 146,128
+              L 152,116
+              L 144,114
+              L 152,108
+              L 168,100
+              C 168,90 168,82 162,76
+              L 158,76
+              C 152,82 152,90 152,100
+              L 168,108
+              L 176,114
+              L 168,116
+              L 174,128
+              L 168,128
+              C 162,124 158,118 158,108
+              L 152,100
+              C 142,90 125,78 105,68
+              C 80,56 50,52 20,60
+              C 14,62 8,60 8,55 Z" />
+
+            <!-- Body -->
+            <ellipse cx="160" cy="92" rx="14" ry="22" fill="currentColor" />
+
+            <!-- Head with backward-pointing crest -->
+            <path fill="currentColor" d="
+              M 160,72
+              L 152,52
+              L 144,38
+              L 138,22
+              L 148,22
+              L 158,42
+              L 168,52
+              L 188,54
+              L 208,58
+              L 222,64
+              L 220,70
+              L 206,72
+              L 188,70
+              L 172,68 Z" />
+
+            <!-- Long pointed beak -->
+            <path fill="currentColor" d="
+              M 222,64
+              L 248,58
+              L 258,62
+              L 248,70
+              L 222,70 Z" />
+
+            <!-- SUNGLASSES on pterodactyl head -->
+            <g>
+              <ellipse class="lens" cx="180" cy="60" rx="6" ry="4" />
+              <ellipse class="lens" cx="198" cy="60" rx="6" ry="4" />
+              <line class="bridge" x1="186" y1="59" x2="192" y2="59" />
+              <path class="shine" d="M 176,57 L 179,57 L 177,62" />
+              <path class="shine" d="M 194,57 L 197,57 L 195,62" />
+            </g>
+
+            <!-- Tiny dangling legs -->
+            <path fill="currentColor" d="
+              M 154,113 L 152,128 L 156,130 L 158,118 Z
+              M 166,113 L 168,128 L 164,130 L 162,118 Z" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ============ PTERODACTYL #2 (orange) ============ -->
+    <div class="dino-wrap w6">
+      <div class="dino d6">
+        <svg viewBox="0 0 280 140" xmlns="http://www.w3.org/2000/svg">
+          <g class="head-bob" style="transform-origin: 140px 70px;">
+            <!-- Wings -->
+            <path fill="currentColor" d="
+              M 6,48
+              C 32,28 68,28 100,40
+              C 118,48 132,58 140,66
+              L 144,66
+              C 152,58 166,48 184,40
+              C 216,28 252,28 274,48
+              C 274,52 268,54 264,52
+              C 240,46 215,48 192,58
+              C 175,66 160,76 152,84
+              L 148,90
+              C 148,98 144,104 140,108
+              L 136,108
+              L 140,98
+              L 132,98
+              L 138,90
+              L 152,84
+              C 152,76 152,70 148,66
+              L 144,66
+              C 140,70 140,76 140,84
+              L 152,90
+              L 158,98
+              L 150,98
+              L 156,108
+              L 150,108
+              C 146,104 142,98 142,90
+              L 138,84
+              C 130,76 115,66 98,58
+              C 75,48 50,46 22,52
+              C 16,54 10,52 6,48 Z" />
+
+            <!-- Body -->
+            <ellipse cx="142" cy="80" rx="11" ry="18" fill="currentColor" />
+
+            <!-- Head with crest -->
+            <path fill="currentColor" d="
+              M 142,62
+              L 134,46
+              L 128,32
+              L 124,20
+              L 132,20
+              L 140,38
+              L 148,46
+              L 164,48
+              L 180,52
+              L 192,56
+              L 190,62
+              L 178,64
+              L 164,62
+              L 152,60 Z" />
+
+            <!-- Beak -->
+            <path fill="currentColor" d="
+              M 192,56
+              L 214,52
+              L 222,56
+              L 214,62
+              L 192,62 Z" />
+
+            <!-- SUNGLASSES -->
+            <g>
+              <ellipse class="lens" cx="158" cy="54" rx="5" ry="3.5" />
+              <ellipse class="lens" cx="172" cy="54" rx="5" ry="3.5" />
+              <line class="bridge" x1="163" y1="53" x2="167" y2="53" />
+              <path class="shine" d="M 155,51 L 157,51 L 156,56" />
+              <path class="shine" d="M 169,51 L 171,51 L 170,56" />
+            </g>
+
+            <!-- Tiny legs -->
+            <path fill="currentColor" d="
+              M 138,97 L 136,108 L 140,110 L 142,100 Z
+              M 146,97 L 148,108 L 144,110 L 142,100 Z" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="sparks" id="sparks"></div>
+  <div class="lava-particles" id="lavaParticles"></div>
+  <div class="strobe"></div>
+
+  <div class="banner">
+    <h1><span class="line1">Addie's 6th</span><span class="line2">Birthday!</span></h1>
+  </div>
+
+</div>
+
+<button class="fs-btn" onclick="toggleFs()">⛶ Fullscreen</button>
+
+<script>
+  const sparkColors = ['#39ff14', '#ff2d95', '#00e5ff', '#fff700', '#b026ff', '#ff7a00'];
+  const sparksEl = document.getElementById('sparks');
+
+  function spawnSpark() {
+    const s = document.createElement('div');
+    s.className = 'spark';
+    const color = sparkColors[Math.floor(Math.random() * sparkColors.length)];
+    const size = 2 + Math.random() * 5;
+    const startX = Math.random() * 100;
+    const drift = (Math.random() - 0.5) * 30;
+    const dur = 5 + Math.random() * 6;
+    s.style.cssText = `
+      left: ${startX}vw; bottom: -10px;
+      width: ${size}px; height: ${size}px;
+      background: ${color};
+      box-shadow: 0 0 ${size * 2}px ${color}, 0 0 ${size * 4}px ${color};
+      animation: floatUp ${dur}s linear forwards;
+      --drift: ${drift}vw;
+    `;
+    sparksEl.appendChild(s);
+    setTimeout(() => s.remove(), dur * 1000);
+  }
+
+  const lavaEl = document.getElementById('lavaParticles');
+  const lavaColors = ['#ff3d00', '#ff7a00', '#fff700', '#ff2d00'];
+
+  function spawnLava() {
+    const l = document.createElement('div');
+    l.className = 'lava-blob';
+    const color = lavaColors[Math.floor(Math.random() * lavaColors.length)];
+    const size = 6 + Math.random() * 12;
+    const startX = 78 + (Math.random() - 0.5) * 4;
+    const driftX = (Math.random() - 0.5) * 18;
+    const upDist = 15 + Math.random() * 25;
+    const dur = 1.8 + Math.random() * 1.5;
+    l.style.cssText = `
+      left: ${startX}vw; bottom: 76vh;
+      width: ${size}px; height: ${size}px;
+      background: ${color};
+      box-shadow: 0 0 ${size}px ${color}, 0 0 ${size * 2}px ${color};
+      animation: erupt ${dur}s ease-out forwards;
+      --driftX: ${driftX}vw;
+      --upDist: ${upDist}vh;
+    `;
+    lavaEl.appendChild(l);
+    setTimeout(() => l.remove(), dur * 1000);
+  }
+
+  const styleSheet = document.styleSheets[0];
+  styleSheet.insertRule(`
+    @keyframes floatUp {
+      0%   { transform: translate(0, 0) scale(0.6); opacity: 0; }
+      10%  { opacity: 1; }
+      90%  { opacity: 0.9; }
+      100% { transform: translate(var(--drift), -110vh) scale(1.1); opacity: 0; }
+    }
+  `, styleSheet.cssRules.length);
+
+  styleSheet.insertRule(`
+    @keyframes erupt {
+      0%   { transform: translate(0, 0) scale(0.5); opacity: 0; }
+      15%  { opacity: 1; transform: translate(0, 0) scale(1); }
+      50%  { transform: translate(calc(var(--driftX) * 0.5), calc(var(--upDist) * -1)) scale(1.1); opacity: 1; }
+      100% { transform: translate(var(--driftX), 30vh) scale(0.6); opacity: 0; }
+    }
+  `, styleSheet.cssRules.length);
+
+  setInterval(spawnSpark, 180);
+  for (let i = 0; i < 25; i++) setTimeout(spawnSpark, i * 80);
+
+  function eruptBurst() {
+    const count = 3 + Math.floor(Math.random() * 5);
+    for (let i = 0; i < count; i++) setTimeout(spawnLava, i * 80);
+  }
+  setInterval(eruptBurst, 700);
+  eruptBurst();
+
+  function toggleFs() {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen?.();
+    else document.exitFullscreen?.();
+  }
+</script>
+
+</body>
+</html>
